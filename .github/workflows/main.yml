@@ -25,6 +25,8 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build debug APK
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g"
         run: ./gradlew :TMessagesProj_App:assembleDebug --stacktrace
 
       - name: Upload APK
